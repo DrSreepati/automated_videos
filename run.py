@@ -87,6 +87,31 @@ def main():
             if k in fx and k not in st:
                 st[k] = fx[k]
 
+    # 0. optional user-provided topic or script (see data/README.md)
+    if not args.fixture:
+        script_file = ROOT / "data" / "next-script.json"
+        topic_file = ROOT / "data" / "next-topic.txt"
+        if script_file.exists():
+            fx = json.loads(script_file.read_text(encoding="utf-8"))
+            for k in ("idea", "segments", "visual_plan", "metadata"):
+                if k in fx and k not in st:
+                    st[k] = fx[k]
+            st["facts"] = ""  # the script is final: no Wikipedia research needed
+            _consume_user_file(script_file)
+            log.info("using the user-provided script from data/next-script.json")
+        elif topic_file.exists():
+            tlines = [l.strip() for l in topic_file.read_text(encoding="utf-8").splitlines()
+                      if l.strip() and not l.strip().startswith("#")]
+            if tlines:
+                title = tlines[0].lstrip("#- ").strip()
+                thesis = " ".join(tlines[1:]).strip()
+                st["idea"] = {"title": title, "thesis": thesis, "story": "",
+                              "concepts": [], "thumbnail_text": title.upper()}
+                _consume_user_file(topic_file)
+                log.info("TOPIC (user-provided): %s", title)
+            else:
+                _consume_user_file(topic_file)
+
     # 1-2. ideas + selection
     if "idea" not in st:
         ideas = agents.generate_ideas(llm, cfg, [h["title"] for h in history])
@@ -245,6 +270,20 @@ def main():
     (out / "title.txt").write_text(idea["title"])
     (out / "tags.txt").write_text(", ".join(tags))
 
+    # sentence-level subtitles (SRT); review/edit before publishing
+    subs = [(s, d, text) for i in range(len(segments))
+            for s, d, text in (sentences[i] if i < len(sentences) else [])]
+    if subs:
+        def _srt_ts(x: float) -> str:
+            h, rem = divmod(int(x), 3600)
+            m, s = divmod(rem, 60)
+            return f"{h:02d}:{m:02d}:{s:02d},{round((x - int(x)) * 1000):03d}"
+        srt_lines = []
+        for n, (s, d, text) in enumerate(subs, 1):
+            srt_lines += [str(n), f"{_srt_ts(s)} --> {_srt_ts(s + d)}", text, ""]
+        (out / "subtitles.srt").write_text("\n".join(srt_lines), encoding="utf-8")
+        log.info("subtitles: %d cues written", len(subs))
+
     # 13. upload (private)
     if not args.no_upload and "video_id" not in st:
         from pipeline.upload import upload
@@ -263,6 +302,19 @@ def main():
               "critic_scores": [c.get("overall") for c in st.data.get("critiques", [])], "out_dir": str(out)}
     (out / "result.json").write_text(json.dumps(result, indent=1))
     print(json.dumps(result, indent=1))
+
+
+def _consume_user_file(p: Path):
+    """Move a consumed next-topic/next-script file to data/used/ so the next run starts fresh."""
+    used = ROOT / "data" / "used"
+    used.mkdir(parents=True, exist_ok=True)
+    target = used / f"{dt.date.today().isoformat()}-{p.name}"
+    k = 0
+    while target.exists():
+        k += 1
+        target = used / f"{dt.date.today().isoformat()}-{k}-{p.name}"
+    p.rename(target)
+    log.info("archived %s -> %s", p.name, target.name)
 
 
 def _cut_points(sents, start, end, n_shots, lo, hi):
