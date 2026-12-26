@@ -111,7 +111,7 @@ jobs:
           # flat folder for the download
           mkdir -p release
           cp "$OUT"final.mp4 release/video.mp4
-          cp "$OUT"thumbnail.jpg "$OUT"title.txt "$OUT"description.txt "$OUT"tags.txt release/ 2>/dev/null || true
+          cp "$OUT"thumbnail.jpg "$OUT"title.txt "$OUT"description.txt "$OUT"tags.txt "$OUT"subtitles.srt release/ 2>/dev/null || true
 
       - name: Upload video package (manual-upload mode)
         id: package
@@ -128,7 +128,7 @@ jobs:
         run: |
           git config user.name "video-bot"
           git config user.email "video-bot@users.noreply.github.com"
-          git add data/history.json
+          git add -A data
           git commit -m "history: $(cat release/title.txt)" || true
           git pull --rebase -q && git push
 
@@ -149,7 +149,7 @@ jobs:
               echo "Uploaded as private. Review and publish: https://studio.youtube.com/video/$ID/edit"
             else
               echo "### Download"
-              echo "${ARTIFACT_URL:-$RUN_URL} (zip with video.mp4, thumbnail.jpg, title, description, tags; kept 14 days)"
+              echo "${ARTIFACT_URL:-$RUN_URL} (zip with video.mp4, subtitles.srt, thumbnail.jpg, title, description, tags; kept 14 days)"
               echo
               echo "### Title"
               echo '```'; cat release/title.txt; echo; echo '```'
