@@ -1,31 +1,24 @@
-# dharma-pipeline
+# Planning a video in advance (optional)
 
-Automated, zero-cost pipeline for a faceless long-form YouTube channel:
-philosophical video essays (10-12 min) built on Hindu thought.
+Both files below are optional. Without them the pipeline picks its own topic,
+as it has done so far. A file is consumed once: after the run it is moved to
+`data/used/`, so the next run starts fresh.
 
-```
-GitHub Actions (cron)
- ├ ideas → select → verse research → outline → script ⇄ critic   (LLM agents, pipeline/agents.py)
- ├ Kokoro TTS narration                                          (pipeline/tts.py)
- ├ visual plan → Wikimedia Commons / Pexels / Pixabay            (pipeline/visuals.py)
- ├ Ken Burns + verse cards + grade → FFmpeg                      (pipeline/render.py)
- ├ thumbnail + metadata + chapters
- └ private upload → GitHub issue "ready to publish"              (pipeline/upload.py)
-```
+## data/next-topic.txt - you choose the topic, the pipeline writes the script
 
-Scripture safety: the LLM never writes verse text. It may only place markers
-like `[[BG2.47]]` from a list of candidate verses retrieved from
-`corpus/gita.jsonl`; code inserts the exact translation. Unknown markers are dropped.
+Line 1 is the title, the remaining lines are the thesis/direction.
+Lines starting with # are ignored. Example:
 
-Setup (German): see [SETUP.md](SETUP.md).
+    The Untold Story of Jadabharata
+    A king who renounced everything, yet was reborn as a deer
+    because of one small attachment.
 
-Local test without any API key:
+## data/next-script.json - you provide the full script
 
-```
-pip install -r requirements.txt
-python run.py --fixture tests/fixture.json --no-upload --max-seconds 60
-python tests/mock_llm_test.py
-```
+Same shape as `tests/fixture.json`: an `idea` object plus `segments`
+(narration paragraphs and quote segments with verse markers such as
+`BG2.47`), optional `visual_plan` and `metadata`. The LLM is skipped:
+your text is narrated as written. Wikipedia research is skipped too.
 
-Data: verse corpus derived from vedicscriptures/vedicscriptures.github.io (MIT).
-Fonts: EB Garamond, Cinzel (SIL Open Font License).
+Tip: create either file on GitHub with *Add file -> Create new file*,
+type the path `data/next-topic.txt`, add the text and commit.
