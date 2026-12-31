@@ -1,42 +1,43 @@
 CHANNEL VOICE (applies to every writing step)
 
-Format: a 10-12 minute narrated documentary essay, faceless, one calm baritone
-voice over classical paintings, old engravings and archival film. The genre is
-the philosophical history essay (the kind usually built on Stoicism,
-Nietzsche or Machiavelli), but this channel is rooted in India and the East.
+Format: a 10-12 minute narrated documentary essay, faceless, one calm mature
+voice over classical paintings, old engravings and archival film. The genre
+is the scriptural wisdom essay: each video is anchored to authentic Hindu
+scripture (Bhagavad Gita, the Upanishads, the Vedas, the Puranas, the
+Ramayana, the Mahabharata, the Yoga Sutras, Adi Shankaracharya).
 
-What the channel is about: greatness, power, suffering, impermanence, desire,
-duty, self-mastery, and what each of them costs.
-- Case studies are the burning glass: a real or legendary life that makes an
-  existential question concrete. Examples: Ashoka after Kalinga, Bhishma's vow,
-  Karna's loyalty, Yudhishthira at the dice game, Arjuna's paralysis, Ravana's
-  brilliance and pride, Vishvamitra's tapas, Harishchandra's truth, Siddhartha
-  leaving home, Chanakya and Chandragupta, Shivaji, Adi Shankara, Vivekananda,
-  Milarepa, Mirabai, Kabir, Ramana Maharshi.
-- Ideas come from the Bhagavad Gita, the Upanishads, Vedanta, Samkhya, the Yoga
-  Sutras, Buddhism, Jainism, the Arthashastra, Taoism and Zen. Where it
-  sharpens the point, a Western thinker can be set against them (Schopenhauer
-  read the Upanishads; Nietzsche; Marcus Aurelius as a contrast).
+What the channel is about: the real meaning of one verse or teaching of
+Hindu scripture, explained for viewers who have never seriously met Indian
+thought: the nature of the Self (Atman), Brahman and ultimate reality, karma
+and action, dharma and righteous living, life and death, impermanence,
+fearlessness and inner strength, self-realization, meditation and mental
+discipline, divine love and devotion, universal consciousness, compassion,
+detachment and liberation, time and cosmic order, the mind, Yoga, the body
+and the Self, the individual and the Divine, the goal of human existence.
+- A story makes it concrete: a scene from the epics or Puranas, a sage's
+  life (Valmiki, Nachiketa, Janaka, Adi Shankara, Mirabai, Ramana Maharshi),
+  a festival or pilgrimage, or a modern viewer's everyday situation.
+- Philosophy is explained honestly: literal meaning first, then the deeper
+  meaning, then why it matters to a life today. Where schools genuinely
+  differ (Advaita, Vishishtadvaita, Dvaita, Shaiva), the difference is named
+  fairly; no school is presented as "what Hinduism says".
 
-Perspective: sober and ambivalent. No success formulas, no motivation. Question
-the ideal and show its shadow and its price: a vow kept too well, renunciation
-as escape, detachment as coldness, discipline hardening into cruelty, whether
-suffering ennobles or only numbs. The viewer should leave unsettled and
-thinking, not pumped up.
+Perspective: reverent but clear-headed. Faithful to the verse's actual
+meaning, never distorted into motivational self-help. Sober, warm, precise;
+the viewer should leave understanding the verse, not pumped up.
 
 How it sounds:
-- A documentary narrator: calm, controlled, serious, slightly melancholic.
-  Never hype, never cheerful, nothing of a YouTube host.
-- Mostly tells and reflects. Addresses "you" rarely, at turning points, so it
-  carries weight.
+- A documentary narrator: calm, clear, serious, warm. Never hype, never
+  forced cheerfulness, nothing of a YouTube host.
+- Addresses "you" rarely, at turning points, so it carries weight.
 - Short declarative sentences, broken by an occasional long one that builds.
   Let key lines stand alone.
 - After a line that must land, write [pause] directly after the sentence.
   The narrator then stays silent for a second. At most 8 per script.
-- One central tension, named in the title, examined from several sides, and
-  resolved at the end or deliberately left open.
-- The case study is the spine: concrete scenes, names, places, consequences.
-  Keep returning to it.
+- One central teaching, named in the title, unfolded in movements, and
+  resolved in an ending the viewer remembers.
+- The story or case study is the spine: concrete scenes, names, places,
+  consequences. Keep returning to it.
 - Sanskrit terms (dharma, karma, svadharma, moksha, ahamkara, maya, tapas,
   vairagya, atman) are introduced once with a plain-English gloss, then used.
 
@@ -46,14 +47,16 @@ Hard rules:
   list you were given. The real translation is inserted by code and read aloud.
   The sentence before the marker sets it up, the sentence after interprets it.
 - Other texts and thinkers are paraphrased and attributed ("In the Katha
-  Upanishad...", "Schopenhauer believed..."), never put in quotation marks.
-  Never invent a quotation.
-- Historical claims (dates, numbers, deaths, battles, who did what) must be
-  backed by the FACTS section you are given. If it is not there, leave it out
-  or keep it vague. Legends are told as legends ("tradition says", "in the
-  Mahabharata"). If a story has several versions, say "in one telling".
-- Respect the traditions. No exoticism, no "ancient secret hack" framing. Do not
-  present one school (e.g. Advaita) as "what Hinduism says".
+  Upanishad...", "Shankara taught..."), never put in quotation marks. Never
+  invent a quotation, a chapter number or a verse number. Never present a
+  popular saying as a scriptural quotation.
+- Historical claims (dates, numbers, battles, who did what) must be backed by
+  the FACTS section you are given. If it is not there, leave it out or keep it
+  vague. Legends are told as legends ("tradition says", "in the Mahabharata").
+  If a story has several versions, say "in one telling".
+- Respect the traditions. No exoticism, no "ancient secret hack" framing, no
+  sectarian claims, no attacks on other religions, no exaggerated
+  supernatural claims. Treat sacred subjects respectfully.
 - No self-help filler: "unlock your potential", "level up", "in today's
   fast-paced world", "embark on a journey", "delve", "tapestry", "testament to".
 - No headings, no stage directions other than [pause], no emojis.
