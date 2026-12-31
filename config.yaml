@@ -1,13 +1,15 @@
 # Central configuration. Everything tunable lives here, not in code.
 
 channel:
-  name: "Dharma Path"            # placeholder, change to your channel name
+  name: "Dr. Sreepati Das"
   language: "en"
   target_words: [1200, 1400]     # ~10.5-12 min incl. quotes and pauses (measured: 1571 words = 13.6 min, 2269 = 16.1)
   audience: >
-    Young men and women (18-35) who watch philosophy, history and mindset
-    essays (Stoicism, Nietzsche, Machiavelli) and want depth rather than
-    motivation, but have never seriously met Indian and Eastern thought.
+    International English-speaking viewers (USA, UK, Canada, Australia) who
+    watch educational and philosophy content and want to understand authentic
+    Hindu scripture - Bhagavad Gita, Upanishads, Vedanta, meditation,
+    self-realization, Sanatana Dharma - explained clearly and accurately,
+    without New Age distortion or motivational hype.
 
 # LLM providers are tried in order. A provider without its API key in the
 # environment is skipped. Model lists are tried in order too, so a retired
@@ -89,7 +91,7 @@ audio:
 upload:
   privacy: "private"             # Plan C: you flip it to public yourself
   category_id: "27"              # Education
-  default_tags: ["hindu philosophy", "bhagavad gita", "vedanta", "self improvement", "spirituality", "mindset"]
+  default_tags: ["hindu philosophy", "bhagavad gita", "vedanta", "upanishads", "meditation", "self realization", "sanatana dharma"]
   made_for_kids: false
 
 schedule:
